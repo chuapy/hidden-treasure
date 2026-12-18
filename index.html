@@ -43,6 +43,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hole .finds svg{width:22px;height:22px}
 .status{font-size:14px;font-weight:700;color:var(--mute);min-height:22px}
 .status.in{color:var(--ok)}
+.status .lv{display:inline-flex;align-items:center;gap:6px;font:400 clamp(20px,2.4vw,28px) "DM Serif Display",serif;color:var(--gold2)}.status .lv svg{width:30px;height:30px}
+.name span.up{color:var(--gold2)}
 .card{background:#00000038;border:1px solid #e8c27a33;border-radius:18px;padding:12px;display:grid;gap:6px;justify-items:center;text-align:center;opacity:0;transform:translateY(10px) scale(.96);animation:pop .55s forwards;animation-delay:var(--dl)}
 .card.k{border-color:#fff;box-shadow:0 0 0 2px #fff4fa,0 0 40px #ffe3f2aa;background:linear-gradient(#ffffff22,#00000030)}
 .card .ic{width:clamp(56px,7vw,84px);height:clamp(56px,7vw,84px)}
@@ -210,11 +212,17 @@ function reveal(){if(S.done.indexOf(S.r)<0)S.done.push(S.r);S.ph='reveal';save()
  for(var t=1;t<=S.n;t++)if(result(S.r,t).tier==='k'){setTimeout(function(){var f=document.createElement('div');f.className='flash';f.innerHTML=icon('k')+'<h2>Pearl of Great Price!</h2>';document.body.appendChild(f);setTimeout(function(){f.remove()},2900)},1000);break}}
 function next(){if(S.r>=R.length-1){S.ph='end';save();renderHost();push()}else startRound()}
 
-function shafts(stat){var tot=totals(),max=200,t,h='';for(t=1;t<=S.n;t++)max=Math.max(max,tot[t]);
- for(t=1;t<=S.n;t++){var d=Math.round(10+(tot[t]/max)*82),st=stat?stat(t):null;
-  h+='<div class="shaft" style="--tc:'+TC[t-1]+'"><div class="name"><b>Team '+t+'</b><span>'+tot[t]+' m</span></div>'+
-  '<div class="hole" style="--d:'+d+'%"><div class="dug"></div><div class="lamp"></div><div class="finds">'+finds(t).map(function(k){return icon(k)}).join('')+'</div></div>'+
-  (st?'<div class="status '+st[1]+'">'+esc(st[0])+'</div>':'')+'</div>'}
+var lastD={};
+// points a team would score right now (answer phase: their latest phone answer; locked: their locked answer)
+function liveRes(t){var r=S.r,a='';if(S.ph==='answer'||S.ph==='locking')a=phoneAnswer(t);else if(S.ph==='locked')a=((S.ans[r]||{})[t]||{}).a||'';else return null;
+ if(!norm(a))return null;var x=S.ph==='locked'?result(r,t):null;if(x)return{k:x.tier,p:x.pts};var m=match(r,a),k=m?m.tier:'miss';return{k:k,p:T[k].p*(R[r].x2?2:1)}}
+function shafts(stat){var tot=totals(),max=200,t,h='',dep={},lv={};
+ for(t=1;t<=S.n;t++){lv[t]=liveRes(t);dep[t]=tot[t]+(lv[t]?lv[t].p:0);max=Math.max(max,dep[t])}
+ for(t=1;t<=S.n;t++){var d=Math.round(10+(dep[t]/max)*82),from=lastD[t]==null?d:lastD[t],st=stat?stat(t):null;lastD[t]=d;
+  var s1=lv[t]?'<span class="lv">'+icon(lv[t].k)+'+'+lv[t].p+'</span>':(st?esc(st[0]):'');
+  h+='<div class="shaft" style="--tc:'+TC[t-1]+'"><div class="name"><b>Team '+t+'</b><span class="'+(lv[t]&&lv[t].p?'up':'')+'">'+dep[t]+' m</span></div>'+
+  '<div class="hole" style="--d:'+from+'%" data-to="'+d+'%"><div class="dug"></div><div class="lamp"></div><div class="finds">'+finds(t).map(function(k){return icon(k)}).join('')+'</div></div>'+
+  (s1?'<div class="status '+(st?st[1]:'')+'">'+s1+'</div>':'')+'</div>'}
  return '<div class="mine" style="--n:'+S.n+'">'+h+'</div>'}
 function tierChips(x2){return '<div class="tiers">'+['c','u','r','k'].map(function(k){return '<div>'+icon(k)+T[k].n+' · '+T[k].p*(x2?2:1)+'</div>'}).join('')+'</div>'}
 
@@ -230,7 +238,7 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
  else if(ph==='answer'||ph==='locking'){var L=ph==='locking'?0:left();
   h='<div class="top"><div>'+head()+'</div><div class="clock" id="clk" style="--p:'+(L/30)+'"><span>'+L+'</span></div></div>'+
   shafts(function(t){return phoneAnswer(t)?['Answer sent ✓','in']:['Digging…','']})+
-  '<div class="bar"><span id="err" class="note">Teams can change their answer until time runs out.</span><button class="ghost" id="end">End early</button></div>'}
+  '<div class="bar"><span id="err" class="note">Points update live as teams send answers. They can change their answer until time runs out.</span><button class="ghost" id="end">End early</button></div>'}
  else if(ph==='locked'){
   h='<div class="top"><div>'+head()+'</div><div class="clock" style="--p:0"><span>0</span></div></div>'+
   shafts(function(t){return (S.ans[r][t]||{}).a?['Answer in','in']:['No answer','']})+
@@ -247,6 +255,7 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
   h='<div class="top"><div><div class="kick">Final results</div><h1>Team '+ord[0]+' found the most treasure!</h1></div></div>'+shafts()+
   '<div class="podium">'+ord.map(function(t,i){return '<div><span>'+(i+1)+'. Team '+t+'</span><b>'+tot[t]+' m</b></div>'}).join('')+'</div>'+
   '<div class="bar"><span></span><button class="ghost" id="again">New game</button></div>'}
+ setTimeout(function(){[].forEach.call(document.querySelectorAll('.mine .hole[data-to]'),function(el){el.style.setProperty('--d',el.dataset.to)})},60);
  if(ph!=='lobby'&&ph!=='end')h='<div class="hostbar"><button class="ghost sm" id="reset">'+(armed>Date.now()?'Tap again to start over':'New game')+'</button></div>'+h;
  app.innerHTML=h}
 var armed=0;
