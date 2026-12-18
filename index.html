@@ -75,6 +75,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .ph input{width:100%;font-size:20px;padding:14px 16px;border-radius:14px;border:2px solid var(--gold);background:#00000040;color:var(--ink)}
 .res{background:#00000038;border-radius:18px;padding:18px;text-align:center;display:grid;gap:6px;justify-items:center}
 .res svg{width:120px;height:120px}
+.hostbar{display:flex;justify-content:flex-end;margin-bottom:6px}.sm{min-height:36px;padding:6px 14px;font-size:13px}
+.hole.mini{width:100%;height:110px}
 .preview{position:fixed;left:12px;bottom:12px;display:flex;gap:6px;background:#000a;padding:6px;border-radius:999px;z-index:5}
 .preview button{min-height:36px;padding:6px 14px;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -118,38 +120,38 @@ var R=[
 {q:'Name an animal mentioned in the Bible',
 c:'lamb|sheep|ram|ewe;lion;donkey|ass;snake|serpent;fish;dove|pigeon;camel;goat;ox|cow|cattle|calf|bull;horse;whale|big fish|great fish',
 u:'raven;eagle;bear;locust|grasshopper;frog;wolf;pig|swine|pigs;dog;fox;ant;bee;sparrow;quail;mule;deer|hart|gazelle;rooster|cock|chicken|hen;scorpion;leopard;owl;lizard',
-r:'leviathan;behemoth;ostrich;badger;hyrax|coney|rock badger;chameleon;gecko;pelican;stork;peacock;ape|monkey;leech;flea;spider;moth;gnat;hornet;jackal;weasel;heron',
-k:'unicorn'},
+r:'ostrich;badger;chameleon;gecko;pelican;stork;peacock;ape|monkey;flea;spider;moth;gnat;hornet;jackal;weasel;heron;wild ox',
+k:'leviathan;behemoth;hyrax|coney|rock badger;leech'},
 {q:'Name a food or drink mentioned in the Bible',
 c:'bread|loaf|loaves;wine;fish;manna;water;milk;honey',
 u:'figs|fig;grapes|grape;olives|olive|olive oil|oil;lentils|lentil stew|stew;quail;locusts;pomegranate;apple;barley;wheat|grain;salt;meat;lamb;raisins;vinegar|sour wine;eggs|egg;almonds',
-r:'cucumbers;melons|watermelon;leeks;onions;butter|curds;cheese;beans;pistachios|nuts;coriander;honeycomb',
-k:'garlic'},
+r:'garlic;onions;melons|watermelon;butter|curds;cheese;beans;honeycomb',
+k:'leeks;coriander;pistachios|nuts;cucumbers'},
 {q:"Name one of Jesus' twelve apostles",
 c:'peter|simon peter|simon|cephas;john;judas|judas iscariot|iscariot;thomas|doubting thomas|didymus;matthew|levi',
 u:'andrew;james|james son of zebedee;philip',
-r:'bartholomew|nathanael|nathaniel;james son of alphaeus|james the less|james alphaeus;simon the zealot|simon zealot|zealot|simon the canaanite;matthias',
-k:'thaddaeus|thaddeus|jude|lebbaeus|judas son of james'},
+r:'bartholomew|nathanael|nathaniel;matthias',
+k:'thaddaeus|thaddeus|jude|lebbaeus|judas son of james;james son of alphaeus|james the less|james alphaeus;simon the zealot|simon zealot|zealot|simon the canaanite'},
 {q:'Name a woman in the Bible',
 c:'mary;eve;sarah|sarai;ruth;esther;martha;elizabeth',
 u:'rachel;leah;rebekah|rebecca;naomi;hannah;miriam;deborah;rahab;delilah;jezebel;mary magdalene;lydia;bathsheba;hagar',
-r:'priscilla|prisca;dorcas|tabitha;jael;abigail;zipporah;jochebed;huldah;anna;phoebe;lois;eunice;salome;tamar;dinah;vashti;michal;sapphira;orpah',
-k:'rhoda'},
+r:'priscilla|prisca;dorcas|tabitha;jael;abigail;zipporah;anna;phoebe;eunice;salome;tamar;dinah;vashti;michal;sapphira;orpah',
+k:'rhoda;huldah;jochebed;lois'},
 {q:'Name a king in the Bible',
 c:'david;solomon;saul;herod;pharaoh;jesus|king of kings',
 u:'ahab;nebuchadnezzar;hezekiah;josiah;darius;cyrus;belshazzar;ahasuerus|xerxes;jehoshaphat;rehoboam;jeroboam',
-r:'uzziah;manasseh;asa;joash|jehoash;agrippa;melchizedek;eglon;hiram;artaxerxes;zedekiah;jehu;omri;abimelech;sennacherib',
-k:'og'},
+r:'manasseh;asa;joash|jehoash;agrippa;hiram;artaxerxes;zedekiah;jehu;omri;abimelech;sennacherib',
+k:'og;eglon;melchizedek;uzziah'},
 {q:'Name a place in the Bible',
 c:'jerusalem;bethlehem;nazareth;egypt;israel;eden|garden of eden;babylon;galilee|sea of galilee;jericho',
-u:'rome;damascus;nineveh;sodom;gomorrah;bethany;capernaum;jordan|jordan river;canaan;samaria;corinth;ephesus;antioch;sinai|mount sinai;red sea;judea',
-r:'patmos;emmaus;cana;gethsemane;golgotha|calvary;philippi;ur;hebron;shiloh;gath;joppa;tyre;sidon;thessalonica;colossae;ai;ararat|mount ararat;carmel|mount carmel;zion',
-k:'tarshish'},
+u:'rome;damascus;nineveh;sodom;gomorrah;bethany;capernaum;jordan|jordan river;canaan;samaria;corinth;ephesus;antioch;sinai|mount sinai;red sea;judea;gethsemane;golgotha|calvary',
+r:'emmaus;cana;philippi;hebron;shiloh;gath;tyre;sidon;thessalonica;colossae;ai;ararat|mount ararat;carmel|mount carmel;zion',
+k:'tarshish;ur|ur of the chaldees;joppa;patmos'},
 {q:'Name something from the Christmas story',x2:1,
 c:'jesus|baby jesus;mary;joseph;manger;star;shepherds|shepherd;angels|angel;wise men|magi|three kings|kings;bethlehem',
-u:'gold;frankincense;myrrh;gabriel;inn|innkeeper;swaddling clothes|swaddling|cloths;herod|king herod;census;sheep|flock;nazareth;caesar augustus|augustus|caesar;elizabeth;zechariah|zacharias;john the baptist;stable',
-r:'simeon;anna;egypt;emmanuel|immanuel;heavenly host|multitude;city of david;dream;temple;gifts',
-k:'quirinius|cyrenius'}
+u:'gold;frankincense;myrrh;gabriel;inn|innkeeper;swaddling clothes|swaddling|cloths;herod|king herod;census;sheep|flock;nazareth;caesar augustus|augustus|caesar;elizabeth;john the baptist;stable',
+r:'egypt;emmanuel|immanuel;heavenly host|multitude;city of david;dream;temple;gifts',
+k:'quirinius|cyrenius;simeon;anna;zechariah|zacharias'}
 ];
 
 /* ---------- helpers ---------- */
@@ -220,7 +222,7 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
  var head=function(k){return '<div class="kick">Prompt '+(r+1)+' of '+R.length+(R[r].x2?' · double points':'')+'</div><h1>'+esc(R[r].q)+'</h1>'};
  if(ph==='lobby'){
   h='<div class="lobby"><div><div class="kick">Matthew 13:44-46 · a Bible trivia dig</div><h1 style="font-size:clamp(44px,7vw,84px);color:var(--gold)">Hidden Treasure</h1>'+
-  '<p class="note" style="max-width:620px;font-size:16px">Each team uses only one phone. Scan the code and tap your team number. Every question gives you 30 seconds to answer. The rarer your answer, the higher your points, and the Pearl of Great Price is worth 100 points. Can your team find it?</p>'+
+  '<p class="note" style="max-width:620px;font-size:16px">Every team uses only 1 phone. Scan the code and tap your team number. Each question gives you 30 seconds to answer. The rarer the answer, the higher your points. The Pearl of Great Price is worth 100 points per question. Can your team find it?</p>'+
   tierChips()+'<div class="row" style="margin-top:16px"><span class="note">Teams</span><span class="row seg">'+[4,5].map(function(n){return '<button data-n="'+n+'" aria-pressed="'+(S.n===n)+'">'+n+'</button>'}).join('')+'</span></div></div>'+
   (URL?'<div class="qr"><img alt="QR code for the team link" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data='+encodeURIComponent(URL)+'">Scan to join</div>':'<div class="qr">QR code to join appears here once the game is deployed</div>')+'</div>'+
   shafts(function(t){var j=AN.joins[t];return j&&j.gid===S.gid?['Phone joined','in']:['Waiting for phone…','']})+
@@ -245,7 +247,10 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
   h='<div class="top"><div><div class="kick">Final results</div><h1>Team '+ord[0]+' found the most treasure!</h1></div></div>'+shafts()+
   '<div class="podium">'+ord.map(function(t,i){return '<div><span>'+(i+1)+'. Team '+t+'</span><b>'+tot[t]+' m</b></div>'}).join('')+'</div>'+
   '<div class="bar"><span></span><button class="ghost" id="again">New game</button></div>'}
+ if(ph!=='lobby'&&ph!=='end')h='<div class="hostbar"><button class="ghost sm" id="reset">'+(armed>Date.now()?'Tap again to start over':'New game')+'</button></div>'+h;
  app.innerHTML=h}
+var armed=0;
+function newGame(){var n=S.n;S=fresh();S.n=n;armed=0;save();renderHost();push()}
 
 /* ================= PHONE ================= */
 var myTeam=0,G=null,sentFor='',sentText='',draft='',joinedAs='',lastKey='';
@@ -253,14 +258,14 @@ try{myTeam=+localStorage.getItem('ht-team')||0}catch(e){}
 function renderPhone(){var H=G,h='';
  if(!myTeam){h='<h1>Hidden Treasure</h1><p class="note">Tap your team number. Only one phone per team.</p><div class="teams">'+
   [1,2,3,4,5].slice(0,(H&&H.n)||5).map(function(t){return '<button data-team="'+t+'" style="--tc:'+TC[t-1]+'">Team '+t+'</button>'}).join('')+'</div>'}
- else{var top='<div class="row" style="justify-content:space-between"><b style="color:'+TC[myTeam-1]+';font-size:20px">Team '+myTeam+'</b><button class="ghost" id="sw" style="min-height:36px;padding:6px 14px">Switch team</button></div>';
+ else{var top='<div class="row" style="justify-content:space-between"><b style="color:'+TC[myTeam-1]+';font-size:20px">Team '+myTeam+'</b>'+(!H||H.ph==='lobby'||H.ph==='end'?'<button class="ghost sm" id="sw">Switch team</button>':'')+'</div>';
   var id=H?H.gid+':'+H.r:'';
   if(!H)h=top+'<div class="res"><p>Waiting for the host to start…</p></div>';
   else if(H.ph==='lobby')h=top+'<div class="res">'+icon('k')+'<h1>You\'re in!</h1><p class="note">Get ready to dig. The first prompt is coming.</p></div>';
   else if(H.ph==='answer'){var sent=sentFor===id;
    h=top+'<p class="kick">Prompt '+(H.r+1)+' of 7'+(H.x2?' · double points':'')+'</p><h1>'+esc(H.q)+'</h1><div class="big" id="pl">'+pLeft()+'</div>'+
    '<form id="f"><input id="ans" maxlength="60" autocomplete="off" placeholder="Your rarest answer" value="'+esc(draft)+'"><button style="width:100%;margin-top:10px">'+(sent?'Change answer':'Send answer')+'</button></form>'+
-   (sent?'<p class="res">Sent: <b>'+esc(sentText)+'</b><span class="note">You can change it until time runs out.</span></p>':'')}
+   (sent?preview(H):'')}
   else if(H.ph==='locked')h=top+'<div class="res"><h1>Time\'s up!</h1><p>'+(sentFor===id&&sentText?'Your answer: <b>'+esc(sentText)+'</b>':'No answer sent this round.')+'</p><p class="note">Watch the big screen for the reveal.</p></div>';
   else if(H.ph==='reveal'){var x=(H.res||{})[myTeam]||{t:'miss',p:0,a:''},k=T[x.t]?x.t:'miss';
    h=top+'<div class="res">'+icon(k)+'<b class="tname" style="font-size:18px">'+T[k].n+'</b><div class="big">+'+(Number(x.p)||0)+'</div><p>'+esc(x.a||'No answer')+'</p><p class="note">Total depth: '+(Number((H.tot||{})[myTeam])||0)+' m</p></div>'}
@@ -268,7 +273,13 @@ function renderPhone(){var H=G,h='';
    h=top+'<div class="res">'+icon(pos===1?'k':'r')+'<h1>'+(pos===1?'You found the most treasure!':'You finished #'+pos)+'</h1><p>'+(Number(tot[myTeam])||0)+' m deep</p></div>'}}
  var f=document.activeElement&&document.activeElement.id==='ans';
  app.innerHTML='<div class="ph">'+h+'</div>';
+ setTimeout(function(){[].forEach.call(document.querySelectorAll('.hole[data-to]'),function(el){el.style.setProperty('--d',el.dataset.to)})},60);
  if(f){var i=document.getElementById('ans');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
+function preview(H){var m=match(H.r,sentText),k=m?m.tier:'miss',pp=T[k].p*(H.x2?2:1),base=Number((H.tot||{})[myTeam])||0,mx=Math.max(200,base+pp);
+ var msg=k==='k'?'You found a Pearl of Great Price! Keep it!':k==='miss'?'Not on the treasure list. Try another answer!':'Want to dig deeper? Send a rarer answer before time runs out.';
+ return '<div class="res">'+icon(k)+'<b class="tname" style="font-size:18px">'+T[k].n+'</b><div class="big">+'+pp+'</div><p>Sent: <b>'+esc(sentText)+'</b></p>'+
+ '<div class="hole mini" style="--tc:'+TC[myTeam-1]+';--d:'+(10+base/mx*82)+'%" data-to="'+(10+(base+pp)/mx*82)+'%"><div class="dug"></div><div class="lamp"></div></div>'+
+ '<p class="note">Depth: '+base+' m → '+(base+pp)+' m. '+msg+'</p></div>'}
 function pLeft(){return G&&G.endsAt?Math.max(0,Math.ceil((G.endsAt-now())/1000)):30}
 function poll(){api('getState').then(function(o){off=o.now-Date.now();G=o.state;
  if(G&&myTeam&&G.gid+myTeam!==joinedAs){joinedAs=G.gid+myTeam;api('join',myTeam,G.gid)}
@@ -281,7 +292,8 @@ app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
   if(b.dataset.n){S.n=+b.dataset.n;save();renderHost();push()}
   else if(b.id==='go')startRound();else if(b.id==='end')lock();else if(b.id==='rev')reveal();else if(b.id==='nx')next();
   else if(b.id==='lst'){S.list=!S.list;save();renderHost()}
-  else if(b.id==='again'){S=fresh();save();renderHost();push()}}
+  else if(b.id==='again')newGame();
+  else if(b.id==='reset'){if(armed>Date.now())newGame();else{armed=Date.now()+3000;renderHost();setTimeout(function(){if(armed&&armed<=Date.now()){armed=0;renderHost()}},3100)}}}
  else{
   if(b.dataset.team){myTeam=+b.dataset.team;joinedAs='';try{localStorage.setItem('ht-team',myTeam)}catch(x){}renderPhone();poll()}
   if(b.id==='sw'){myTeam=0;joinedAs='';try{localStorage.removeItem('ht-team')}catch(x){}renderPhone()}}});
