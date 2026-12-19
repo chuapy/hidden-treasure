@@ -70,6 +70,14 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .podium div{display:flex;justify-content:space-between;align-items:center;background:#00000033;border-radius:14px;padding:12px 18px;font-weight:900}
 .podium div:first-child{background:var(--gold);color:#3a060b;font-size:20px}
 .podium b{font:400 28px "DM Serif Display",serif}
+.party{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.party i{position:absolute;left:var(--ox);top:var(--oy);width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;background:var(--c);opacity:0;animation:boom 2.7s cubic-bezier(.12,.7,.3,1) var(--dl) infinite}
+@keyframes boom{0%{opacity:0;transform:translate(0,0) scale(.2)}6%{opacity:1}55%{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 12vh)) scale(.7)}}
+.winv{position:relative;z-index:1;text-align:center;display:grid;justify-items:center;gap:6px;padding-top:4vh}
+.winv .kick{font-size:17px}
+.winh{font:400 clamp(40px,7.4vw,96px)/1.02 "DM Serif Display",Georgia,serif;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(#fbe3a6,#e3b05f 55%,#b97a34);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0 8px;max-width:1000px}
+.winv .podium{width:100%;max-width:640px;margin-inline:auto;text-align:left}
+.winv .bar{width:100%;justify-content:center}
 .bonus{margin-top:18px;background:#00000033;border:1px solid #e8c27a44;border-radius:18px;padding:14px 16px}
 .bonus h3{margin:0 0 4px;font:400 26px "DM Serif Display",serif;color:var(--gold)}
 .bonus .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
@@ -99,7 +107,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hole.mini{width:100%;height:140px}
 .preview{position:fixed;left:12px;bottom:12px;display:flex;gap:6px;background:#000a;padding:6px;border-radius:999px;z-index:5}
 .preview button{min-height:36px;padding:6px 14px;font-size:13px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.party i{opacity:1;transform:translate(var(--x),var(--y))}.card{opacity:1;transform:none}}
 @media(max-width:760px){.lobby{grid-template-columns:1fr}.qr{justify-self:start}.mine{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.hole{height:120px}}
 </style>
 </head>
@@ -153,43 +161,43 @@ var TC=['#e8c27a','#8fdca6','#f2e6d0','#ff8a7a','#9fc3f0'];
 var R=[
 {q:'Name an animal mentioned in the Bible',
 c:'lamb|sheep|ram|ewe;lion;donkey|ass;snake|serpent;fish;dove|pigeon;camel;goat;ox|cow|cattle|calf|bull;horse;whale|big fish|great fish',
-u:'raven;eagle;bear;locust|grasshopper;frog;wolf;pig|swine|pigs;dog;fox;ant;bee;sparrow;quail;mule;deer|hart|gazelle;rooster|cock|chicken|hen;scorpion;leopard;owl;lizard',
-r:'ostrich;badger;chameleon;gecko;pelican;stork;peacock;ape|monkey;flea;spider;moth;gnat;hornet;jackal;weasel;heron;wild ox',
+u:'raven;eagle;bear;locust|grasshopper;frog;wolf;pig|swine|pigs;dog;fox;sparrow;quail;mule;deer|hart|gazelle;rooster|cock|chicken|hen;scorpion;leopard;owl;lizard',
+r:'ostrich;badger;chameleon;gecko;pelican;stork;peacock;ape|monkey;flea;spider;moth;gnat;hornet;jackal;weasel;heron;wild ox;ant;bee',
 k:'leviathan;behemoth;hyrax|coney|rock badger;leech'},
 {q:'Name a food or drink mentioned in the Bible',
 c:'bread|loaf|loaves;wine;fish;manna;water;milk;honey',
-u:'figs|fig;grapes|grape;olives|olive|olive oil|oil;lentils|lentil stew|stew;quail;locusts;pomegranate;apple;barley;wheat|grain;salt;meat;lamb;raisins;vinegar|sour wine;eggs|egg;almonds',
-r:'garlic;onions;melons|watermelon;butter|curds;cheese;beans;honeycomb',
+u:'figs|fig;grapes|grape;olives|olive|olive oil|oil;lentils|lentil stew|stew;quail;locusts;pomegranate;apple;salt;meat;lamb;raisins;vinegar|sour wine;eggs|egg;almonds',
+r:'garlic;onions;melons|watermelon;curds|curd;butter;cheese;beans;honeycomb;barley;wheat|grain',
 k:'leeks;coriander;pistachios|nuts;cucumbers'},
 {q:'Name a pastor at New Creation Church',pre:1,
 c:'Pastor Prince|joseph prince;Pastor Lawrence;Pastor Gabriel;Pastor Lian;Pastor Mark',
 u:'Pastor Alvin;Pastor Daniel;Pastor Darren;Pastor Henry;Pastor Jude;Pastor Tina;Pastor Louis',
-r:'Pastor Mathews|matthews|mathew|matthew;Pastor Esther;Pastor Zoe;Pastor David;Pastor Tabitha;Pastor Edwin',
+r:'Pastor Mathews|matthews|mathew|matthew;Pastor Esther;Pastor Zoe;Pastor David;Pastor Tabitha;Pastor Edwin;Pastor Caleb;Pastor Jeannie|jeanie;Pastor Jeffrey|jeffery|jeff;Pastor Joash;Pastor Pauline;Pastor Ronald',
 k:'Pastor Vegard;Pastor Gideon;Pastor Christina'},
 {q:'Name a woman in the Bible',
 c:'mary;eve;sarah|sarai;ruth;esther;martha;elizabeth',
 u:'rachel;leah;rebekah|rebecca;naomi;hannah;miriam;deborah;rahab;delilah;jezebel;mary magdalene;lydia;bathsheba;hagar',
-r:'priscilla|prisca;dorcas|tabitha;jael;abigail;zipporah;anna;phoebe;eunice;salome;tamar;dinah;vashti;michal;sapphira;orpah',
-k:'rhoda;huldah;jochebed;lois'},
+r:'priscilla|prisca;tabitha|dorcas;Queen of Sheba|sheba;zipporah;anna;phoebe;eunice;salome;tamar;dinah;vashti;michal;sapphira;orpah',
+k:'rhoda;huldah;jochebed;lois;jael;abigail'},
 {q:'Name a miracle Jesus did in the Bible',loose:1,
 c:'Water into wine|water to wine|water wine|turn water wine;Feeding the 5000|5000|five thousand|5 loaves|five loaves|loaves|loaf|bread|multiplied food|feed crowd|feed multitude;Walking on water|walk water;Raising the dead|raise dead|revive dead|bring back dead|bring back life|dead;Raising Lazarus|lazarus|lazerus;Healing the blind|blind|sight;Calming the storm|storm|calm sea|calm wind|calm wave|still sea;Healing the sick|sick|heal|cure|cured;Casting out demons|demon|evil spirit|unclean spirit|possessed|deliver|exorcise|exorcism|deliverance;Healing the lame|lame|cripple|walk again;His own resurrection|resurrection|rose again|rose dead|rise again',
-u:'Healing the lepers|leper|leprosy;Paralysed man through the roof|roof|paralysed|paralyzed|paralysis|paralytic|stretcher;Healing the deaf and mute|deaf|mute|dumb|ephphatha;Raising Jairus\' daughter|jairus|jarius|talitha;Miraculous catch of fish|catch fish|net|full net;Feeding the 4000|4000|four thousand|seven loaves|7 loaves;Woman with the issue of blood|blood|bleed|bleeding|hem|touched garment|touched cloak|touched clothes|touched robe;Healing the centurion\'s servant|centurion;Healing the man born blind|born blind|siloam|mud|clay eye;Demons into the pigs|pig|swine|legion|gadarene|gerasene|gergesene',
-r:'Coin in the fish\'s mouth|coin|tax money|temple tax|fish mouth;Cursing the fig tree|fig;Healing Malchus\' ear|malchus|cut ear|servant ear|priest ear|soldier ear|restore ear|ear back;Healing blind Bartimaeus|bartimaeus|bartimeus;Healing the official\'s son|official|nobleman|noble son;Healing at the Pool of Bethesda|bethesda|38 years|thirty eight years;Syrophoenician woman\'s daughter|syrophoenician|syrophenician|canaanite|crumbs;Healing the bent woman|bent|hunchback|18 years|eighteen years|crippled woman;Man with the withered hand|withered|shrivelled|shriveled|dry hand;Healing Peter\'s mother-in-law|mother law;Raising the widow\'s son at Nain|nain|widow son;The Transfiguration|transfiguration|transfigured',
+u:'Healing the lepers|leper|leprosy;Paralysed man through the roof|roof|paralysed|paralyzed|paralysis|paralytic|stretcher;Healing the deaf and mute|deaf|mute|dumb|ephphatha;Raising Jairus\' daughter|jairus|jarius|talitha;Feeding the 4000|4000|four thousand|seven loaves|7 loaves;Woman with the issue of blood|blood|bleed|bleeding|hem|touched garment|touched cloak|touched clothes|touched robe;Healing the centurion\'s servant|centurion;Healing the man born blind|born blind|siloam|mud|clay eye|rub clay|rub mud;Demons into the pigs|pig|swine|legion|gadarene|gerasene|gergesene',
+r:'Coin in the fish\'s mouth|coin|tax money|temple tax|fish mouth;Cursing the fig tree|fig;Healing Malchus\' ear|malchus|cut ear|servant ear|priest ear|soldier ear|restore ear|ear back;Healing blind Bartimaeus|bartimaeus|bartimeus;Healing the official\'s son|official|nobleman|noble son;Healing at the Pool of Bethesda|bethesda|bethseda|38 years|thirty eight years|pool -siloam|stir|stirred|stirring|troubled water|no one put|nobody put|no one help|nobody help;Net-breaking catch of fish|catch fish -153 -second|net -153 -second|net breaking|nets breaking|breaking net|nets broke|broken net|big catch|huge catch|great catch|lots fish|many fish;Syrophoenician woman\'s daughter|syrophoenician|syrophenician|canaanite|crumbs;Healing the bent woman|bent|hunchback|18 years|eighteen years|crippled woman;Man with the withered hand|withered|shrivelled|shriveled|dry hand;Healing Peter\'s mother-in-law|mother law;Raising the widow\'s son at Nain|nain|widow son;The Transfiguration|transfiguration|transfigured',
 k:'Healing the man with dropsy|dropsy|swelling|swollen;Blind man at Bethsaida|bethsaida|trees walking|men like trees|people like trees|touched twice|second touch;The 153 fish after the resurrection|153|second catch|hundred fifty three'},
 {q:'Name a place in the Bible',
 c:'jerusalem;bethlehem;nazareth;egypt;israel;eden|garden of eden;babylon;galilee|sea of galilee;jericho',
-u:'rome;damascus;nineveh;sodom;gomorrah;bethany;capernaum;jordan|jordan river;canaan;samaria;corinth;ephesus;antioch;sinai|mount sinai;red sea;judea;gethsemane;golgotha|calvary',
-r:'emmaus;cana;philippi;hebron;shiloh;gath;tyre;sidon;thessalonica;colossae;ai;ararat|mount ararat;carmel|mount carmel;zion',
-k:'tarshish;ur|ur of the chaldees;joppa;patmos'},
+u:'rome;damascus;nineveh;sodom;gomorrah;bethany;capernaum;jordan|jordan river;canaan;samaria;corinth;ephesus;antioch;Mount Sinai|sinai;red sea;judea;gethsemane;golgotha|calvary;Mount of Olives|olivet|mount olives;assyria',
+r:'emmaus;cana;philippi;hebron;shiloh;gath;tyre;sidon;thessalonica;colossae;ai;Mount Ararat|ararat;Mount Carmel|carmel;Mount Zion|zion;Pool of Bethesda|bethesda|bethseda;bethsaida;bethel;beersheba|beer sheba;Mount Moriah|moriah;goshen;moab;edom;Pool of Siloam|siloam;tarsus;athens;macedonia;cyprus;crete;persia;Nile|river nile;Euphrates|river euphrates',
+k:'tarshish;ur|ur of the chaldees;joppa;patmos;Malta|melita;Mount Nebo|nebo'},
 {q:'Name a song from New Creation Worship',
 c:'Face to Face|face 2 face|face2face;Give Me This Mountain;Whom Jesus Loves;Your Life for Mine;You Are the One;Beauty of Holiness;Come Alive',
-u:'Glorious & Beautiful;Psalm 91|psalms 91|ps 91;Wonderful;Sons & Daughters;=Father;All of You;As He Is So Are We;Supply;Trust in the Lord;Called for More;Call Upon Your Name;More Than Enough;Light in Our Dwellings;This I Know;Praise the Lord for He Is Good;Shine;Joy in My Soul;Sweeter Than Wine;Refuge;You Are My Hiding Place',
+u:'Glorious & Beautiful;My ABBA|abba;Psalm 91|psalms 91|ps 91;Wonderful;Sons & Daughters;=Father;All of You;As He Is So Are We;Supply;Trust in the Lord;Called for More;Call Upon Your Name;More Than Enough;Light in Our Dwellings;This I Know;Praise the Lord for He Is Good;Shine;Joy in My Soul;Sweeter Than Wine;Refuge;You Are My Hiding Place',
 r:'Hope of Glory;Stronger;Yeshua|yeshua my saviour|yeshua my savior;Love Burns Bright;The Father\'s House|the fathers house|the father house;YHVH|yhwh;Your Lavish Love;For My Good;Selah;No Longer I;Letting Go;Grace Revolution;Anthem of Grace;Hearts on Fire;Forgiven Much;Restore;I Will Follow After You;The Wind and Wave|wind and the waves;Latter Rain;So Much More;Until the End',
-k:'My ABBA;Sing With Me Singapore;Revive Set Free|revive;Shadow of Grace;Miracle of Wonders|miracles of wonders|miracle of wonder;Finished;Unseen;I See Grace'}
+k:'Sing With Me Singapore;Revive Set Free|revive;Shadow of Grace;Miracle of Wonders|miracles of wonders|miracle of wonder;Finished;Unseen;I See Grace'}
 ];
 
 /* ---------- helpers ---------- */
-function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|a|an|and)\b/g,' ').replace(/\s+/g,' ').trim()}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/\bmt\b/g,' mount ').replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|a|an|and)\b/g,' ').replace(/\s+/g,' ').trim()}
 function cap(s){return /[A-Z]/.test(s)?s:s.replace(/\b[a-z]/g,function(m){return m.toUpperCase()})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function icon(k,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 64 64" role="img" aria-label="'+T[k].n+'"><use href="#i-'+k+'"/></svg>'}
@@ -199,15 +207,15 @@ function key(r,x){var n=norm(x);if(R[r].pre)n=n.replace(/^(pastor|ps|pst|ptr|pr|
 var STOP={on:1,of:1,to:1,into:1,in:1,from:1,at:1,by:1,his:1,her:1,he:1,she:1,jesus:1,christ:1,with:1,who:1,was:1,that:1,s:1};
 function stem(w){var m=w.match(/^(.{3,}?)(ing|ed|es|s|e)$/);return m?m[1]:w}
 function toks(x){return norm(x).split(' ').filter(function(w){return w&&!STOP[w]}).map(stem)}
-var IDX=R.map(function(r,ri){var out=[];['c','u','r','k'].forEach(function(t){r[t].split(';').forEach(function(e,ei){var al=e.split('|');al.forEach(function(a){var ex=a.charAt(0)==='=';a=a.replace(/^=/,'');
- out.push({key:key(ri,a),canon:cap(al[0].replace(/^=/,'')),tier:t,ex:ex,id:t+ei,tk:r.loose?toks(a):null})})})});return out});
+var IDX=R.map(function(r,ri){var out=[];['c','u','r','k'].forEach(function(t){r[t].split(';').forEach(function(e,ei){var al=e.split('|');al.forEach(function(a){var ex=a.charAt(0)==='=',pt=a.replace(/^=/,'').split(' -');a=pt[0];
+ out.push({key:key(ri,a),canon:cap(al[0].replace(/^=/,'')),tier:t,ex:ex,id:t+ei,tk:r.loose?toks(a):null,nk:pt.slice(1).map(function(w){return stem(norm(w))})})})})});return out});
 function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
 function tokHas(list,w){for(var i=0;i<list.length;i++){var x=list[i];if(x===w)return true;if(w.length>=6&&Math.abs(x.length-w.length)<=1&&lev(x,w)<=1)return true}return false}
 var RANK={c:1,u:2,r:3,k:4};
 function match(r,input){var n=key(r,input);if(!n)return null;var L=IDX[r],v,i,h;
  var vs=[n,n.replace(/s$/,''),n+'s'];for(v=0;v<vs.length;v++)for(i=0;i<L.length;i++)if(L[i].key===vs[v]&&(!v||!L[i].ex))return L[i];
  if(R[r].loose){var it=toks(input),best=null,seen={};
-  for(i=0;i<L.length;i++){h=L[i];if(!h.tk.length||!h.tk.every(function(w){return tokHas(it,w)}))continue;
+  for(i=0;i<L.length;i++){h=L[i];if(!h.tk.length||!h.tk.every(function(w){return tokHas(it,w)})||h.nk.some(function(w){return tokHas(it,w)}))continue;
    seen[h.id]=h.tier;if(!best||RANK[h.tier]>RANK[best.tier]||(h.tier===best.tier&&h.tk.length>best.tk.length))best=h}
   if(best){var more=0;for(var id in seen)if(id!==best.id&&seen[id]!=='c')more++;return more?{key:best.key,canon:best.canon,tier:best.tier,more:more}:best}}
  var tol=n.length>=9?2:n.length>=5?1:0;if(!tol)return null;var best2=null,bd=99;
@@ -277,15 +285,19 @@ function tierChips(x2){return '<div class="tiers">'+['c','u','r','k'].map(functi
 function bonusPanel(){var h='<div class="bonus"><h3>Come and sing bonus</h3><p class="note" style="margin:0">Teams that run up and sing get extra points. Pick an amount for each team. It is added to their depth straight away.</p><div class="grid">';
  for(var t=1;t<=S.n;t++){var v=Number((S.bonus||{})[t])||0;h+='<label style="color:'+TC[t-1]+'">Team '+t+'<select data-b="'+t+'">'+[0,10,20,30,40,50,60,70,80,90,100,150,200].map(function(n){return '<option value="'+n+'"'+(n===v?' selected':'')+'>'+(n?'+'+n+' points':'No bonus')+'</option>'}).join('')+'</select></label>'}
  return h+'</div></div>'}
+function party(n,spread){var C=['#e4245b','#0e7a63','#b9e39a','#f7b8c8','#f2c46b','#ff6f91','#ffffff'],O=[[50,38],[20,30],[80,30],[35,60],[65,60]],h='';
+ for(var i=0;i<n;i++){var k=i%O.length,a=Math.random()*6.2832,r=(0.25+Math.random()*0.75)*spread;
+  h+='<i style="--ox:'+O[k][0]+'%;--oy:'+O[k][1]+'%;--x:'+(Math.cos(a)*r).toFixed(1)+'vmin;--y:'+(Math.sin(a)*r*0.85).toFixed(1)+'vmin;--s:'+(6+Math.random()*10).toFixed(0)+'px;--c:'+C[i%C.length]+';--dl:'+(k*0.54+Math.random()*0.12).toFixed(2)+'s"></i>'}
+ return '<div class="party" aria-hidden="true">'+h+'</div>'}
 function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
- var head=function(k){return '<div class="kick">Prompt '+(r+1)+' of '+R.length+(R[r].x2?' · double points':'')+'</div><h1>'+esc(R[r].q)+'</h1>'};
+ var head=function(k){return '<div class="kick">Question '+(r+1)+' of '+R.length+(R[r].x2?' · double points':'')+'</div><h1>'+esc(R[r].q)+'</h1>'};
  if(ph==='lobby'){
   h='<div class="lobby"><div><div class="kick">Matthew 13:44-46 · a Bible trivia dig</div><h1 style="font-size:clamp(44px,7vw,84px);color:var(--gold)">Hidden Treasure</h1>'+
   '<p class="note" style="max-width:620px;font-size:16px">Every team uses only 1 phone. Scan the code and tap your team number. Each question gives you 30 seconds to answer. The rarer the answer, the higher your points. The Pearl of Great Price is worth 100 points per question. Can your team find it?</p>'+
   tierChips()+'<div class="row" style="margin-top:16px"><span class="note">Teams</span><span class="row seg">'+[4,5].map(function(n){return '<button data-n="'+n+'" aria-pressed="'+(S.n===n)+'">'+n+'</button>'}).join('')+'</span></div></div>'+
   (URL?'<div class="qr"><img alt="QR code for the team link" src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=8&data='+encodeURIComponent(URL)+'">Scan to join</div>':'<div class="qr">QR code to join appears here once the game is deployed</div>')+'</div>'+
   shafts(function(t){var j=AN.joins[t];return j&&j.gid===S.gid?['Phone joined','in']:['Waiting for phone…','']})+
-  '<div class="bar"><span id="err" class="note"></span><button id="go">Start prompt 1</button></div>'}
+  '<div class="bar"><span id="err" class="note"></span><button id="go">Start question 1</button></div>'}
  else if(ph==='answer'||ph==='locking'){var L=ph==='locking'?0:left();
   h='<div class="top"><div>'+head()+'</div><div class="clock" id="clk" style="--p:'+(L/30)+'"><span>'+L+'</span></div></div>'+
   shafts(function(t){return phoneAnswer(t)?['Answer sent ✓','in']:['Digging…','']})+
@@ -300,7 +312,7 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
    '<span class="tname">'+T[x.tier].n+'</span><input data-t="'+t+'" value="'+esc(e.a||'')+'" placeholder="Type answer" aria-label="Team '+t+' answer"><span class="pts">+'+x.pts+'</span>'+
    '<select data-o="'+t+'" aria-label="Change team '+t+' score">'+[['','Auto'+(x.canon?' ('+x.canon+(x.more?', named '+(x.more+1)+' miracles, check':'')+')':'')],['miss','No treasure'],['c','Clay Jar'],['u','Silver Coin'],['r','Gold'],['k','Pearl']].map(function(o){return '<option value="'+o[0]+'"'+((e.o||'')===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'}
   h='<div class="top"><div>'+head()+'</div></div><div class="mine" style="--n:'+S.n+'">'+cards+'</div>'+shafts()+
-  '<div class="bar"><button class="ghost" id="lst">'+(S.list?'Hide':'Show')+' the treasure list</button><button id="nx">'+(r>=R.length-1?'Final results':'Next prompt')+'</button></div>'+
+  '<div class="bar"><button class="ghost" id="lst">'+(S.list?'Hide':'Show')+' the treasure list</button><button id="nx">'+(r>=R.length-1?'Final results':'Next question')+'</button></div>'+
   (S.list?'<div class="list">'+['k','r','u','c'].map(function(k){return '<div><h3>'+icon(k)+T[k].n+' · '+T[k].p*(R[r].x2?2:1)+'</h3>'+esc(R[r][k].split(';').map(function(e){return cap(e.split('|')[0].replace(/^=/,''))}).join(', '))+'</div>'}).join('')+'</div>':'')+
   (r>=R.length-1?bonusPanel():'')}
  else if(ph==='end'){var tot=totals(),ord=Object.keys(tot).map(Number).sort(function(a,b){return tot[b]-tot[a]});
@@ -310,10 +322,11 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
  if(ph==='final'){var tt=totals(),g=grand(),rows='';
   for(t=1;t<=S.n;t++)rows+='<tr><td style="color:'+TC[t-1]+'">Team '+t+'</td><td><input type="number" inputmode="numeric" min="0" step="1" data-g1="'+t+'" value="'+((S.g1||{})[t]==null?'':S.g1[t])+'" aria-label="Team '+t+' Game 1 points"></td><td><input type="number" inputmode="numeric" min="0" step="1" data-g2="'+t+'" value="'+((S.g2||{})[t]==null?'':S.g2[t])+'" aria-label="Team '+t+' Game 2 points"></td><td>'+tt[t]+'</td><td id="gt'+t+'">'+g[t]+'</td></tr>';
   var ordG=Object.keys(g).map(Number).sort(function(a,b){return g[b]-g[a]});
-  h='<div class="top"><div><div class="kick">All 3 games</div><h1>'+(S.win?'Team '+ordG[0]+' wins the night!':'Overall scores')+'</h1></div></div>'+
-  (S.win?'<div class="podium">'+ordG.map(function(t,i){return '<div><span>'+(i+1)+'. Team '+t+'</span><b>'+g[t]+'</b></div>'}).join('')+'</div>':
+  if(S.win)h=party(110,34)+'<div class="winv"><div class="kick">All 3 games</div><h1 class="winh">Team '+ordG[0]+' wins the night!</h1><div class="podium">'+ordG.map(function(t,i){return '<div><span>'+(i+1)+'. Team '+t+'</span><b>'+g[t]+'</b></div>'}).join('')+'</div>'+
+  '<div class="bar"><button class="ghost" id="bk">Edit scores</button><button id="again">Start a new game</button></div></div>';
+  else h='<div class="top"><div><div class="kick">All 3 games</div><h1>Overall scores</h1></div></div>'+(
   '<p class="note" style="max-width:640px">Type each team\'s points from the first two games. Hidden Treasure points (with the sing bonus) are filled in for you.</p><div class="tw"><table class="tally"><thead><tr><th>Team</th><th>Game 1: 5 Loaves 2 Fish</th><th>Game 2: Know Your Bible</th><th>Hidden Treasure</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table></div>')+
-  '<div class="bar"><button class="ghost" id="bk">'+(S.win?'Edit scores':'Back to Hidden Treasure results')+'</button>'+(S.win?'':'<button id="win">Reveal the winner</button>')+'</div>'}
+  '<div class="bar"><button class="ghost" id="bk">Back to Hidden Treasure results</button><button id="win">Reveal the winner</button></div>'}
  setTimeout(function(){[].forEach.call(document.querySelectorAll('.mine .hole[data-to]'),function(el){el.style.setProperty('--d',el.dataset.to)})},60);
  if(ph!=='lobby'&&ph!=='end'&&ph!=='final')h='<div class="hostbar"><button class="ghost sm" id="reset">'+(armed>Date.now()?'Tap again to start over':'New game')+'</button></div>'+h;
  app.innerHTML=h}
@@ -326,12 +339,12 @@ try{myTeam=+localStorage.getItem('ht-team')||0}catch(e){}
 function renderPhone(){var H=G,h='';
  if(!myTeam){h='<h1>Hidden Treasure</h1><p class="note">Tap your team number. Only one phone per team.</p><div class="teams">'+
   [1,2,3,4,5].slice(0,(H&&H.n)||5).map(function(t){return '<button data-team="'+t+'" style="--tc:'+TC[t-1]+'">Team '+t+'</button>'}).join('')+'</div>'}
- else{var top='<div class="row" style="justify-content:space-between"><b style="color:'+TC[myTeam-1]+';font-size:20px">Team '+myTeam+'</b>'+(!H||H.ph==='lobby'||H.ph==='end'||H.ph==='final'?'<button class="ghost sm" id="sw">Switch team</button>':'')+'</div>';
+ else{var top='<div class="row" style="justify-content:space-between;position:relative;z-index:1"><b style="color:'+TC[myTeam-1]+';font-size:20px">Team '+myTeam+'</b>'+(!H||H.ph==='lobby'?'<button class="ghost sm" id="sw">Switch team</button>':'')+'</div>';
   var id=H?H.gid+':'+H.r:'';
   if(!H)h=top+'<div class="res"><p>Waiting for the host to start…</p></div>';
-  else if(H.ph==='lobby')h=top+'<div class="res">'+icon('k')+'<h1>You\'re in!</h1><p class="note">Get ready to dig. The first prompt is coming.</p></div>';
+  else if(H.ph==='lobby')h=top+'<div class="res">'+icon('k')+'<h1>You\'re in!</h1><p class="note">Get ready to dig. The first question is coming.</p></div>';
   else if(H.ph==='answer'){var sent=sentFor===id;
-   h=top+'<p class="kick">Prompt '+(H.r+1)+' of '+R.length+(H.x2?' · double points':'')+'</p><h1>'+esc(H.q)+'</h1><div class="big" id="pl">'+pLeft()+'</div>'+
+   h=top+'<p class="kick">Question '+(H.r+1)+' of '+R.length+(H.x2?' · double points':'')+'</p><h1>'+esc(H.q)+'</h1><div class="big" id="pl">'+pLeft()+'</div>'+
    '<form id="f"><input id="ans" maxlength="60" autocomplete="off" placeholder="Your rarest answer" value="'+esc(draft)+'"><button style="width:100%;margin-top:10px">'+(sent?'Change answer':'Send answer')+'</button></form>'+
    (sent?preview(H):'')}
   else if(H.ph==='locked')h=top+'<div class="res"><h1>Time\'s up!</h1><p>'+(sentFor===id&&sentText?'Your answer: <b>'+esc(sentText)+'</b>':'No answer sent this round.')+'</p><p class="note">Watch the big screen for the reveal.</p></div>';
@@ -339,7 +352,7 @@ function renderPhone(){var H=G,h='';
    h=top+'<div class="res">'+icon(k)+'<b class="tname" style="font-size:18px">'+T[k].n+'</b><div class="big">+'+(Number(x.p)||0)+'</div><p>'+esc(x.a||'No answer')+'</p><p class="note">Total depth: '+(Number((H.tot||{})[myTeam])||0)+' m</p></div>'}
   else if(H.ph==='final'&&!H.win)h=top+'<div class="res">'+icon('r')+'<h1>Adding up all 3 games…</h1><p class="note">Watch the big screen for the overall winner.</p></div>';
   else if(H.ph==='final'){var gt=H.tot||{},og=Object.keys(gt).sort(function(a,b){return gt[b]-gt[a]}),pg=og.indexOf(String(myTeam))+1;
-   h=top+'<div class="res">'+icon(pg===1?'k':'r')+'<h1>'+(pg===1?'Your team won the night!':'Overall: #'+pg)+'</h1><p>'+(Number(gt[myTeam])||0)+' points across all 3 games</p></div>'}
+   h=(pg===1?party(50,40):'')+top+'<div class="res" style="position:relative;z-index:1">'+icon(pg===1?'k':'r')+'<h1>'+(pg===1?'Your team won the night!':'Overall: #'+pg)+'</h1><p>'+(Number(gt[myTeam])||0)+' points across all 3 games</p></div>'}
   else{var tot=H.tot||{},ord=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}),pos=ord.indexOf(String(myTeam))+1;
    h=top+'<div class="res">'+icon(pos===1?'k':'r')+'<h1>'+(pos===1?'You found the most treasure!':'You finished #'+pos)+'</h1><p>'+(Number(tot[myTeam])||0)+' m deep</p></div>'}}
  var f=document.activeElement&&document.activeElement.id==='ans';
