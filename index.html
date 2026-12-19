@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#3a060b;--bg2:#5c0c14;--gold:#e8c27a;--gold2:#f6dfa8;--ink:#fbf1e1;--mute:#d9b9a6;--ok:#8fdca6}
 *{box-sizing:border-box;min-width:0}
-html,body{min-height:100%;margin:0}
+html,body{min-height:100%;margin:0}html{background:#3a060b}
 body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:hidden}
 h1,h2,.serif{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
 button,select,input{font:inherit}
@@ -36,9 +36,15 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .shaft{display:flex;flex-direction:column;gap:8px}
 .shaft .name{display:flex;justify-content:space-between;align-items:baseline;font-weight:900;gap:6px}
 .shaft .name b{font:400 clamp(22px,3vw,34px) "DM Serif Display",serif;color:var(--tc)}
-.hole{position:relative;height:clamp(150px,26vh,260px);border-radius:14px 14px 22px 22px;overflow:hidden;background:linear-gradient(#5b8a3a 0 10px,#3d6127 10px 14px,transparent 14px),repeating-linear-gradient(180deg,#4a1d12 0 26px,#3a1610 26px 30px,#2a0f09 30px 58px,#331209 58px 62px);box-shadow:inset 0 10px 18px #0009,inset 0 -6px 14px #0006}
-.hole .dug{position:absolute;left:18%;right:18%;top:0;background:linear-gradient(#00000000,#000000b0);border-radius:0 0 40px 40px;height:var(--d);transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
-.hole .lamp{position:absolute;left:50%;top:var(--d);width:22px;height:22px;margin:-16px 0 0 -11px;border-radius:50%;background:radial-gradient(var(--tc),transparent 70%);box-shadow:0 0 22px 8px var(--tc);transition:top 1.2s cubic-bezier(.2,.8,.2,1)}
+.hole{position:relative;height:clamp(150px,26vh,260px);border-radius:16px;overflow:hidden;box-shadow:inset 0 -6px 14px #0005;
+ background:radial-gradient(circle at 18% 52%,#d7b28a 0 5px,transparent 6px),radial-gradient(circle at 82% 64%,#caa27b 0 7px,transparent 8px),radial-gradient(circle at 24% 80%,#9a6c48 0 6px,transparent 7px),radial-gradient(circle at 76% 92%,#7f553a 0 5px,transparent 6px),
+ linear-gradient(transparent 30%,#86a957 30%,#6f9145 33%,#c99467 33%,#c99467 50%,#b07d52 50%,#b07d52 67%,#94633f 67%,#94633f 83%,#784c30 83%),
+ radial-gradient(55% 34% at 82% 31%,#e2c29c 0 98%,transparent 100%),radial-gradient(50% 26% at 12% 31%,#ecd2ae 0 98%,transparent 100%),
+ linear-gradient(#bfdde8,#f5e6cb 30%)}
+.hole .dug{position:absolute;left:50%;transform:translateX(-50%);width:clamp(44px,36%,96px);top:30%;height:calc(var(--d) - 30%);background:linear-gradient(#5a3822,#3b2415);border-radius:0 0 20px 20px;box-shadow:inset 0 6px 10px #0006;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.hole .dig{position:absolute;left:50%;top:var(--d);height:32%;aspect-ratio:48/64;transform:translate(-50%,-97%);transition:top 1.2s cubic-bezier(.2,.8,.2,1)}
+.hole .dig svg{width:100%;height:100%;display:block;transform-origin:50% 100%;animation:dig 1.1s ease-in-out infinite alternate}
+@keyframes dig{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(2%)}}
 .hole .finds{position:absolute;left:6px;bottom:6px;display:flex;flex-wrap:wrap-reverse;gap:2px;max-width:70%}
 .hole .finds svg{width:22px;height:22px}
 .status{font-size:14px;font-weight:700;color:var(--mute);min-height:22px}
@@ -64,6 +70,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .podium div{display:flex;justify-content:space-between;align-items:center;background:#00000033;border-radius:14px;padding:12px 18px;font-weight:900}
 .podium div:first-child{background:var(--gold);color:#3a060b;font-size:20px}
 .podium b{font:400 28px "DM Serif Display",serif}
+.bonus{margin-top:18px;background:#00000033;border:1px solid #e8c27a44;border-radius:18px;padding:14px 16px}
+.bonus h3{margin:0 0 4px;font:400 26px "DM Serif Display",serif;color:var(--gold)}
+.bonus .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.bonus label{display:grid;gap:4px;font-weight:900}
+.bonus select,.tally input{background:#00000044;color:var(--ink);border:1px solid #e8c27a66;border-radius:10px;padding:8px;min-height:44px;font-size:16px;width:100%}
+.tw{overflow-x:auto;margin-top:18px}
+.tally{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:560px}
+.tally th{text-align:left;font-size:14px;color:var(--gold2);padding:0 10px}
+.tally td{background:#00000033;padding:8px 10px;font-weight:900}
+.tally td:first-child{border-radius:12px 0 0 12px;font:400 26px "DM Serif Display",serif}
+.tally td:last-child{border-radius:0 12px 12px 0;font:400 30px "DM Serif Display",serif;color:var(--gold2)}
+.tally input{max-width:130px}
 .seg button[aria-pressed=false]{background:transparent;color:var(--gold);box-shadow:inset 0 0 0 2px #e8c27a77}
 .flash{position:fixed;inset:0;display:grid;place-items:center;align-content:center;gap:8px;pointer-events:none;text-align:center;background:radial-gradient(circle,#3a060bcc,transparent 70%);animation:fl 2.8s forwards}
 .flash svg{width:min(40vw,220px);height:min(40vw,220px);filter:drop-shadow(0 0 30px #fff4fa)}
@@ -78,7 +96,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .res{background:#00000038;border-radius:18px;padding:18px;text-align:center;display:grid;gap:6px;justify-items:center}
 .res svg{width:120px;height:120px}
 .hostbar{display:flex;justify-content:flex-end;margin-bottom:6px}.sm{min-height:36px;padding:6px 14px;font-size:13px}
-.hole.mini{width:100%;height:110px}
+.hole.mini{width:100%;height:140px}
 .preview{position:fixed;left:12px;bottom:12px;display:flex;gap:6px;background:#000a;padding:6px;border-radius:999px;z-index:5}
 .preview button{min-height:36px;padding:6px 14px;font-size:13px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
@@ -100,6 +118,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <symbol id="i-u" viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="18" ry="3.5" fill="#00000055"/><circle cx="32" cy="31" r="24" fill="url(#gSil)"/><circle cx="32" cy="31" r="18" fill="none" stroke="#8b95a3" stroke-width="2"/><path d="M32 18l3.5 8.5 9 .6-7 5.7 2.3 8.8L32 36.8l-7.8 4.8 2.3-8.8-7-5.7 9-.6z" fill="#aeb6c3"/><path d="M15 22a19 19 0 0 1 12-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></symbol>
 <symbol id="i-r" viewBox="0 0 64 64"><ellipse cx="32" cy="56" rx="26" ry="4" fill="#00000055"/><path d="M6 52l6-13h40l6 13z" fill="url(#gGold)"/><path d="M12 39h40l-2 4H14z" fill="#fff6cf" opacity=".7"/><path d="M17 37l5-12h20l5 12z" fill="url(#gGold)"/><path d="M22 25h20l-1.6 3.6H23.6z" fill="#fff6cf" opacity=".8"/><path d="M48 14l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#fff6cf"/></symbol>
 <symbol id="i-k" viewBox="0 0 64 64"><path d="M9 36C9 17 21 7 32 7s23 10 23 29z" fill="url(#gShell)"/><path d="M32 36L15 21M32 36l-9-22M32 36V9M32 36l9-22M32 36l17-15" stroke="#c9849f" stroke-width="1.6"/><path d="M6 38h52c-2 11-13 18-26 18S8 49 6 38z" fill="#f3d0df"/><path d="M6 38h52" stroke="#c9849f" stroke-width="2"/><circle cx="32" cy="36" r="11" fill="url(#gPearl)"/><circle cx="28" cy="32" r="3" fill="#fff"/><path d="M52 8l1.6 4.4 4.4 1.6-4.4 1.6L52 20l-1.6-4.4L46 14l4.4-1.6zM12 44l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1z" fill="#fff"/></symbol>
+<symbol id="i-dig" viewBox="0 0 48 64">
+<path d="M39 10L29 53" stroke="#7a4a2a" stroke-width="2.4" stroke-linecap="round"/><path d="M36 9.3h6" stroke="#7a4a2a" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M25.5 51.5l7.5 1.8-1.6 8.2c-3.2 1.6-6.4 0-7.6-2.4z" fill="#e2763a"/><path d="M25.5 51.5l3.6.9-1.8 8.9c-1.6-.4-3-1.4-3.5-2.4z" fill="#f09a5e"/>
+<path d="M15 49h5v9h-5zM24 49h5v9h-5z" fill="#f1c39c"/><path d="M14.5 55h6v2.6h-6zM23.5 55h6v2.6h-6z" fill="#fff"/>
+<path d="M12.5 57.5h8.5v4.5h-10.5c0-2.6.8-4.5 2-4.5zM23 57.5h8.5c1.2 0 2 1.9 2 4.5H23z" fill="#2f1d14"/>
+<path d="M13 40h18l1.5 10h-9l-1.5-5-1.5 5h-9z" fill="#c07a44"/><path d="M13 38h18v3H13z" fill="#2f1d14"/>
+<path d="M13 23.5c2.6-2 5.4-2.8 9-2.8s6.4.8 9 2.8l.6 14.7H12.4z" style="fill:var(--tc,#e8c27a)"/>
+<path d="M13 23.5c2.6-2 5.4-2.8 9-2.8v17.5h-9.6z" fill="#ffffff" opacity=".18"/>
+<path d="M15 25c-1 6 3 11 18 9.5" stroke="#f1c39c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M29 25c2 1 5 .6 8-1.4" stroke="#f1c39c" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+<path d="M19.6 18.5h4.8v3.6h-4.8z" fill="#e3ae86"/><circle cx="22" cy="14.5" r="5.6" fill="#f1c39c"/>
+<path d="M16.4 14.6c0-3.6 2.6-6 5.6-6 2 0 3.6.8 4.6 2.2-2.6.4-5.8.4-8 2.4-.6 1.6-.8 2.6-.8 4z" fill="#2c2a3a"/>
+<ellipse cx="22" cy="10.2" rx="11" ry="2.6" fill="#f0cf8a"/><path d="M15.4 10.2c0-5 3-7.6 6.6-7.6s6.6 2.6 6.6 7.6z" fill="#e3b764"/><path d="M15.6 8.6h12.8v1.6H15.6z" fill="#a8743a"/>
+</symbol>
 </svg>
 
 <div class="lights" aria-hidden="true"></div>
@@ -129,45 +161,58 @@ c:'bread|loaf|loaves;wine;fish;manna;water;milk;honey',
 u:'figs|fig;grapes|grape;olives|olive|olive oil|oil;lentils|lentil stew|stew;quail;locusts;pomegranate;apple;barley;wheat|grain;salt;meat;lamb;raisins;vinegar|sour wine;eggs|egg;almonds',
 r:'garlic;onions;melons|watermelon;butter|curds;cheese;beans;honeycomb',
 k:'leeks;coriander;pistachios|nuts;cucumbers'},
-{q:"Name one of Jesus' twelve apostles",
-c:'peter|simon peter|simon|cephas;john;judas|judas iscariot|iscariot;thomas|doubting thomas|didymus;matthew|levi',
-u:'andrew;james|james son of zebedee;philip',
-r:'bartholomew|nathanael|nathaniel;matthias',
-k:'thaddaeus|thaddeus|jude|lebbaeus|judas son of james;james son of alphaeus|james the less|james alphaeus;simon the zealot|simon zealot|zealot|simon the canaanite'},
+{q:'Name a pastor at New Creation Church',pre:1,
+c:'Pastor Prince|joseph prince;Pastor Lawrence;Pastor Gabriel;Pastor Lian;Pastor Mark',
+u:'Pastor Alvin;Pastor Daniel;Pastor Darren;Pastor Henry;Pastor Jude;Pastor Tina;Pastor Louis',
+r:'Pastor Mathews|matthews|mathew|matthew;Pastor Esther;Pastor Zoe;Pastor David;Pastor Tabitha;Pastor Edwin',
+k:'Pastor Vegard;Pastor Gideon;Pastor Christina'},
 {q:'Name a woman in the Bible',
 c:'mary;eve;sarah|sarai;ruth;esther;martha;elizabeth',
 u:'rachel;leah;rebekah|rebecca;naomi;hannah;miriam;deborah;rahab;delilah;jezebel;mary magdalene;lydia;bathsheba;hagar',
 r:'priscilla|prisca;dorcas|tabitha;jael;abigail;zipporah;anna;phoebe;eunice;salome;tamar;dinah;vashti;michal;sapphira;orpah',
 k:'rhoda;huldah;jochebed;lois'},
-{q:'Name a king in the Bible',
-c:'david;solomon;saul;herod;pharaoh;jesus|king of kings',
-u:'ahab;nebuchadnezzar;hezekiah;josiah;darius;cyrus;belshazzar;ahasuerus|xerxes;jehoshaphat;rehoboam;jeroboam',
-r:'manasseh;asa;joash|jehoash;agrippa;hiram;artaxerxes;zedekiah;jehu;omri;abimelech;sennacherib',
-k:'og;eglon;melchizedek;uzziah'},
+{q:'Name a miracle Jesus did in the Bible',loose:1,
+c:'Water into wine|water to wine|water wine|turn water wine;Feeding the 5000|5000|five thousand|5 loaves|five loaves|loaves|loaf|bread|multiplied food|feed crowd|feed multitude;Walking on water|walk water;Raising the dead|raise dead|revive dead|bring back dead|bring back life|dead;Raising Lazarus|lazarus|lazerus;Healing the blind|blind|sight;Calming the storm|storm|calm sea|calm wind|calm wave|still sea;Healing the sick|sick|heal|cure|cured;Casting out demons|demon|evil spirit|unclean spirit|possessed|deliver|exorcise|exorcism|deliverance;Healing the lame|lame|cripple|walk again;His own resurrection|resurrection|rose again|rose dead|rise again',
+u:'Healing the lepers|leper|leprosy;Paralysed man through the roof|roof|paralysed|paralyzed|paralysis|paralytic|stretcher;Healing the deaf and mute|deaf|mute|dumb|ephphatha;Raising Jairus\' daughter|jairus|jarius|talitha;Miraculous catch of fish|catch fish|net|full net;Feeding the 4000|4000|four thousand|seven loaves|7 loaves;Woman with the issue of blood|blood|bleed|bleeding|hem|touched garment|touched cloak|touched clothes|touched robe;Healing the centurion\'s servant|centurion;Healing the man born blind|born blind|siloam|mud|clay eye;Demons into the pigs|pig|swine|legion|gadarene|gerasene|gergesene',
+r:'Coin in the fish\'s mouth|coin|tax money|temple tax|fish mouth;Cursing the fig tree|fig;Healing Malchus\' ear|malchus|cut ear|servant ear|priest ear|soldier ear|restore ear|ear back;Healing blind Bartimaeus|bartimaeus|bartimeus;Healing the official\'s son|official|nobleman|noble son;Healing at the Pool of Bethesda|bethesda|38 years|thirty eight years;Syrophoenician woman\'s daughter|syrophoenician|syrophenician|canaanite|crumbs;Healing the bent woman|bent|hunchback|18 years|eighteen years|crippled woman;Man with the withered hand|withered|shrivelled|shriveled|dry hand;Healing Peter\'s mother-in-law|mother law;Raising the widow\'s son at Nain|nain|widow son;The Transfiguration|transfiguration|transfigured',
+k:'Healing the man with dropsy|dropsy|swelling|swollen;Blind man at Bethsaida|bethsaida|trees walking|men like trees|people like trees|touched twice|second touch;The 153 fish after the resurrection|153|second catch|hundred fifty three'},
 {q:'Name a place in the Bible',
 c:'jerusalem;bethlehem;nazareth;egypt;israel;eden|garden of eden;babylon;galilee|sea of galilee;jericho',
 u:'rome;damascus;nineveh;sodom;gomorrah;bethany;capernaum;jordan|jordan river;canaan;samaria;corinth;ephesus;antioch;sinai|mount sinai;red sea;judea;gethsemane;golgotha|calvary',
 r:'emmaus;cana;philippi;hebron;shiloh;gath;tyre;sidon;thessalonica;colossae;ai;ararat|mount ararat;carmel|mount carmel;zion',
 k:'tarshish;ur|ur of the chaldees;joppa;patmos'},
-{q:'Name something from the Christmas story',x2:1,
-c:'jesus|baby jesus;mary;joseph;manger;star;shepherds|shepherd;angels|angel;wise men|magi|three kings|kings;bethlehem',
-u:'gold;frankincense;myrrh;gabriel;inn|innkeeper;swaddling clothes|swaddling|cloths;herod|king herod;census;sheep|flock;nazareth;caesar augustus|augustus|caesar;elizabeth;john the baptist;stable',
-r:'egypt;emmanuel|immanuel;heavenly host|multitude;city of david;dream;temple;gifts',
-k:'quirinius|cyrenius;simeon;anna;zechariah|zacharias'}
+{q:'Name a song from New Creation Worship',
+c:'Face to Face|face 2 face|face2face;Give Me This Mountain;Whom Jesus Loves;Your Life for Mine;You Are the One;Beauty of Holiness;Come Alive',
+u:'Glorious & Beautiful;Psalm 91|psalms 91|ps 91;Wonderful;Sons & Daughters;=Father;All of You;As He Is So Are We;Supply;Trust in the Lord;Called for More;Call Upon Your Name;More Than Enough;Light in Our Dwellings;This I Know;Praise the Lord for He Is Good;Shine;Joy in My Soul;Sweeter Than Wine;Refuge;You Are My Hiding Place',
+r:'Hope of Glory;Stronger;Yeshua|yeshua my saviour|yeshua my savior;Love Burns Bright;The Father\'s House|the fathers house|the father house;YHVH|yhwh;Your Lavish Love;For My Good;Selah;No Longer I;Letting Go;Grace Revolution;Anthem of Grace;Hearts on Fire;Forgiven Much;Restore;I Will Follow After You;The Wind and Wave|wind and the waves;Latter Rain;So Much More;Until the End',
+k:'My ABBA;Sing With Me Singapore;Revive Set Free|revive;Shadow of Grace;Miracle of Wonders|miracles of wonders|miracle of wonder;Finished;Unseen;I See Grace'}
 ];
 
 /* ---------- helpers ---------- */
-function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z ]/g,' ').replace(/\b(the|a|an)\b/g,' ').replace(/\s+/g,' ').trim()}
-function cap(s){return s.replace(/\b[a-z]/g,function(m){return m.toUpperCase()})}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|a|an|and)\b/g,' ').replace(/\s+/g,' ').trim()}
+function cap(s){return /[A-Z]/.test(s)?s:s.replace(/\b[a-z]/g,function(m){return m.toUpperCase()})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function icon(k,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 64 64" role="img" aria-label="'+T[k].n+'"><use href="#i-'+k+'"/></svg>'}
-var IDX=R.map(function(r){var out=[];['c','u','r','k'].forEach(function(t){r[t].split(';').forEach(function(e){var al=e.split('|');al.forEach(function(a){out.push({key:norm(a),canon:cap(al[0]),tier:t})})})});return out});
+// key(): the normalised form used for matching. Pastor prompt ignores a leading "Pastor"/"Ps"
+function key(r,x){var n=norm(x);if(R[r].pre)n=n.replace(/^(pastor|ps|pst|ptr|pr|p) /,'');return n}
+// loose prompts (miracles): match on words, in any order, ignoring small words and word endings
+var STOP={on:1,of:1,to:1,into:1,in:1,from:1,at:1,by:1,his:1,her:1,he:1,she:1,jesus:1,christ:1,with:1,who:1,was:1,that:1,s:1};
+function stem(w){var m=w.match(/^(.{3,}?)(ing|ed|es|s|e)$/);return m?m[1]:w}
+function toks(x){return norm(x).split(' ').filter(function(w){return w&&!STOP[w]}).map(stem)}
+var IDX=R.map(function(r,ri){var out=[];['c','u','r','k'].forEach(function(t){r[t].split(';').forEach(function(e,ei){var al=e.split('|');al.forEach(function(a){var ex=a.charAt(0)==='=';a=a.replace(/^=/,'');
+ out.push({key:key(ri,a),canon:cap(al[0].replace(/^=/,'')),tier:t,ex:ex,id:t+ei,tk:r.loose?toks(a):null})})})});return out});
 function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function match(r,input){var n=norm(input);if(!n)return null;var L=IDX[r],v,i,h;
- var vs=[n,n.replace(/s$/,''),n+'s'];for(v=0;v<vs.length;v++)for(i=0;i<L.length;i++)if(L[i].key===vs[v])return L[i];
- var tol=n.length>=9?2:n.length>=5?1:0;if(!tol)return null;var best=null,bd=99;
- for(i=0;i<L.length;i++){h=L[i];if(Math.abs(h.key.length-n.length)>tol)continue;var d=lev(n,h.key);if(d<bd){bd=d;best=h}}
- return bd<=tol?best:null}
+function tokHas(list,w){for(var i=0;i<list.length;i++){var x=list[i];if(x===w)return true;if(w.length>=6&&Math.abs(x.length-w.length)<=1&&lev(x,w)<=1)return true}return false}
+var RANK={c:1,u:2,r:3,k:4};
+function match(r,input){var n=key(r,input);if(!n)return null;var L=IDX[r],v,i,h;
+ var vs=[n,n.replace(/s$/,''),n+'s'];for(v=0;v<vs.length;v++)for(i=0;i<L.length;i++)if(L[i].key===vs[v]&&(!v||!L[i].ex))return L[i];
+ if(R[r].loose){var it=toks(input),best=null,seen={};
+  for(i=0;i<L.length;i++){h=L[i];if(!h.tk.length||!h.tk.every(function(w){return tokHas(it,w)}))continue;
+   seen[h.id]=h.tier;if(!best||RANK[h.tier]>RANK[best.tier]||(h.tier===best.tier&&h.tk.length>best.tk.length))best=h}
+  if(best){var more=0;for(var id in seen)if(id!==best.id&&seen[id]!=='c')more++;return more?{key:best.key,canon:best.canon,tier:best.tier,more:more}:best}}
+ var tol=n.length>=9?2:n.length>=5?1:0;if(!tol)return null;var best2=null,bd=99;
+ for(i=0;i<L.length;i++){h=L[i];if(h.ex||Math.abs(h.key.length-n.length)>tol)continue;var d=lev(n,h.key);if(d<bd){bd=d;best2=h}}
+ return bd<=tol?best2:null}
 
 /* ---------- server calls (with an offline preview) ---------- */
 var FAKE={st:null,ans:{},joins:{},
@@ -188,17 +233,20 @@ var app=document.getElementById('app');
 
 /* ================= HOST ================= */
 var S,AN={answers:{},joins:{}};
-function fresh(){return{gid:Math.random().toString(36).slice(2,8),n:5,r:-1,ph:'lobby',endsAt:0,ans:{},done:[],list:false}}
+function fresh(){return{gid:Math.random().toString(36).slice(2,8),n:5,r:-1,ph:'lobby',endsAt:0,ans:{},done:[],list:false,bonus:{},g1:{},g2:{},win:false}}
+function dp(f){return Math.round(30+Math.min(1,f)*62)}
+function digSite(from,to,inner){return '<div class="hole" style="--d:'+from+'%" data-to="'+to+'%"><div class="dug"></div><div class="dig"><svg viewBox="0 0 48 64" aria-hidden="true"><use href="#i-dig"/></svg></div>'+(inner||'')+'</div>'}
 try{S=JSON.parse(localStorage.getItem('ht-host'))}catch(e){}
 if(!S||!S.gid)S=fresh();
 function save(){try{localStorage.setItem('ht-host',JSON.stringify(S))}catch(e){}}
-function result(r,t){var e=(S.ans[r]||{})[t];if(!e||!norm(e.a))return{tier:'miss',pts:0,canon:'',a:''};
- var m=match(r,e.a),tier=e.o||(m?m.tier:'miss');return{tier:tier,pts:T[tier].p*(R[r].x2?2:1),canon:m?m.canon:'',a:e.a}}
-function totals(){var o={};for(var t=1;t<=S.n;t++){o[t]=0;S.done.forEach(function(r){o[t]+=result(r,t).pts})}return o}
+function result(r,t){var e=(S.ans[r]||{})[t];if(!e||!norm(e.a))return{tier:e&&e.o||'miss',pts:e&&e.o?T[e.o].p:0,canon:'',a:''};
+ var m=match(r,e.a),tier=e.o||(m?m.tier:'miss');return{tier:tier,pts:T[tier].p*(R[r].x2?2:1),canon:m?m.canon:'',more:m&&m.more||0,a:e.a}}
+function totals(){var o={};for(var t=1;t<=S.n;t++){o[t]=Number((S.bonus||{})[t])||0;S.done.forEach(function(r){o[t]+=result(r,t).pts})}return o}
+function grand(){var o={},tt=totals();for(var t=1;t<=S.n;t++)o[t]=(Number((S.g1||{})[t])||0)+(Number((S.g2||{})[t])||0)+tt[t];return o}
 function finds(t){return S.done.map(function(r){return result(r,t).tier}).filter(function(k){return k!=='miss'})}
 function rid(){return S.gid+':'+S.r}
 function left(){return S.endsAt?Math.max(0,Math.ceil((S.endsAt-now())/1000)):30}
-function push(){var pub={gid:S.gid,n:S.n,r:S.r,ph:S.ph,q:S.r>=0&&S.r<R.length?R[S.r].q:'',x2:S.r>=0&&R[S.r]&&R[S.r].x2?1:0,res:null,tot:totals()};
+function push(){var pub={gid:S.gid,n:S.n,r:S.r,ph:S.ph,q:S.r>=0&&S.r<R.length?R[S.r].q:'',x2:S.r>=0&&R[S.r]&&R[S.r].x2?1:0,res:null,tot:S.ph==='final'?grand():totals(),win:S.ph==='final'&&S.win?1:0};
  if(S.ph==='reveal'){pub.res={};for(var t=1;t<=S.n;t++){var x=result(S.r,t);pub.res[t]={a:x.a.slice(0,40),t:x.tier,p:x.pts}}}
  return api('setState',KEY,pub).then(function(o){off=o.now-Date.now();if(S.ph==='answer'){S.endsAt=o.state.endsAt;save()}}).catch(function(e){showErr(e)})}
 function pull(){return api('getAnswers',KEY).then(function(o){off=o.now-Date.now();AN=o}).catch(function(){})}
@@ -218,14 +266,17 @@ function liveRes(t){var r=S.r,a='';if(S.ph==='answer'||S.ph==='locking')a=phoneA
  if(!norm(a))return null;var x=S.ph==='locked'?result(r,t):null;if(x)return{k:x.tier,p:x.pts};var m=match(r,a),k=m?m.tier:'miss';return{k:k,p:T[k].p*(R[r].x2?2:1)}}
 function shafts(stat){var tot=totals(),max=200,t,h='',dep={},lv={};
  for(t=1;t<=S.n;t++){lv[t]=liveRes(t);dep[t]=tot[t]+(lv[t]?lv[t].p:0);max=Math.max(max,dep[t])}
- for(t=1;t<=S.n;t++){var d=Math.round(10+(dep[t]/max)*82),from=lastD[t]==null?d:lastD[t],st=stat?stat(t):null;lastD[t]=d;
+ for(t=1;t<=S.n;t++){var d=dp(dep[t]/max),from=lastD[t]==null?d:lastD[t],st=stat?stat(t):null;lastD[t]=d;
   var s1=lv[t]?'<span class="lv">'+icon(lv[t].k)+'+'+lv[t].p+'</span>':(st?esc(st[0]):'');
   h+='<div class="shaft" style="--tc:'+TC[t-1]+'"><div class="name"><b>Team '+t+'</b><span class="'+(lv[t]&&lv[t].p?'up':'')+'">'+dep[t]+' m</span></div>'+
-  '<div class="hole" style="--d:'+from+'%" data-to="'+d+'%"><div class="dug"></div><div class="lamp"></div><div class="finds">'+finds(t).map(function(k){return icon(k)}).join('')+'</div></div>'+
+  digSite(from,d,'<div class="finds">'+finds(t).map(function(k){return icon(k)}).join('')+'</div>')+
   (s1?'<div class="status '+(st?st[1]:'')+'">'+s1+'</div>':'')+'</div>'}
  return '<div class="mine" style="--n:'+S.n+'">'+h+'</div>'}
 function tierChips(x2){return '<div class="tiers">'+['c','u','r','k'].map(function(k){return '<div>'+icon(k)+T[k].n+' · '+T[k].p*(x2?2:1)+'</div>'}).join('')+'</div>'}
 
+function bonusPanel(){var h='<div class="bonus"><h3>Come and sing bonus</h3><p class="note" style="margin:0">Teams that run up and sing get extra points. Pick an amount for each team. It is added to their depth straight away.</p><div class="grid">';
+ for(var t=1;t<=S.n;t++){var v=Number((S.bonus||{})[t])||0;h+='<label style="color:'+TC[t-1]+'">Team '+t+'<select data-b="'+t+'">'+[0,10,20,30,40,50,60,70,80,90,100,150,200].map(function(n){return '<option value="'+n+'"'+(n===v?' selected':'')+'>'+(n?'+'+n+' points':'No bonus')+'</option>'}).join('')+'</select></label>'}
+ return h+'</div></div>'}
 function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
  var head=function(k){return '<div class="kick">Prompt '+(r+1)+' of '+R.length+(R[r].x2?' · double points':'')+'</div><h1>'+esc(R[r].q)+'</h1>'};
  if(ph==='lobby'){
@@ -247,16 +298,24 @@ function renderHost(anim){var r=S.r,ph=S.ph,h='',t;
   for(t=1;t<=S.n;t++){var x=result(r,t),e=S.ans[r][t]||{};
    cards+='<div class="card '+(x.tier==='k'?'k':'')+'" style="--dl:'+(anim?(t-1)*.4:0)+'s;--tc:'+TC[t-1]+'"><span class="who">Team '+t+'</span>'+icon(x.tier,'ic')+
    '<span class="tname">'+T[x.tier].n+'</span><input data-t="'+t+'" value="'+esc(e.a||'')+'" placeholder="Type answer" aria-label="Team '+t+' answer"><span class="pts">+'+x.pts+'</span>'+
-   '<select data-o="'+t+'" aria-label="Change team '+t+' score">'+[['','Auto'+(x.canon?' ('+x.canon+')':'')],['miss','No treasure'],['c','Clay Jar'],['u','Silver Coin'],['r','Gold'],['k','Pearl']].map(function(o){return '<option value="'+o[0]+'"'+((e.o||'')===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'}
+   '<select data-o="'+t+'" aria-label="Change team '+t+' score">'+[['','Auto'+(x.canon?' ('+x.canon+(x.more?', named '+(x.more+1)+' miracles, check':'')+')':'')],['miss','No treasure'],['c','Clay Jar'],['u','Silver Coin'],['r','Gold'],['k','Pearl']].map(function(o){return '<option value="'+o[0]+'"'+((e.o||'')===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'}
   h='<div class="top"><div>'+head()+'</div></div><div class="mine" style="--n:'+S.n+'">'+cards+'</div>'+shafts()+
   '<div class="bar"><button class="ghost" id="lst">'+(S.list?'Hide':'Show')+' the treasure list</button><button id="nx">'+(r>=R.length-1?'Final results':'Next prompt')+'</button></div>'+
-  (S.list?'<div class="list">'+['k','r','u','c'].map(function(k){return '<div><h3>'+icon(k)+T[k].n+' · '+T[k].p*(R[r].x2?2:1)+'</h3>'+esc(R[r][k].split(';').map(function(e){return cap(e.split('|')[0])}).join(', '))+'</div>'}).join('')+'</div>':'')}
- else{var tot=totals(),ord=Object.keys(tot).map(Number).sort(function(a,b){return tot[b]-tot[a]});
+  (S.list?'<div class="list">'+['k','r','u','c'].map(function(k){return '<div><h3>'+icon(k)+T[k].n+' · '+T[k].p*(R[r].x2?2:1)+'</h3>'+esc(R[r][k].split(';').map(function(e){return cap(e.split('|')[0].replace(/^=/,''))}).join(', '))+'</div>'}).join('')+'</div>':'')+
+  (r>=R.length-1?bonusPanel():'')}
+ else if(ph==='end'){var tot=totals(),ord=Object.keys(tot).map(Number).sort(function(a,b){return tot[b]-tot[a]});
   h='<div class="top"><div><div class="kick">Final results</div><h1>Team '+ord[0]+' found the most treasure!</h1></div></div>'+shafts()+
   '<div class="podium">'+ord.map(function(t,i){return '<div><span>'+(i+1)+'. Team '+t+'</span><b>'+tot[t]+' m</b></div>'}).join('')+'</div>'+
-  '<div class="bar"><span></span><button class="ghost" id="again">New game</button></div>'}
+  '<div class="bar"><button class="ghost" id="again">New game</button><button id="fin">Add Game 1 and Game 2 scores</button></div>'}
+ if(ph==='final'){var tt=totals(),g=grand(),rows='';
+  for(t=1;t<=S.n;t++)rows+='<tr><td style="color:'+TC[t-1]+'">Team '+t+'</td><td><input type="number" inputmode="numeric" min="0" step="1" data-g1="'+t+'" value="'+((S.g1||{})[t]==null?'':S.g1[t])+'" aria-label="Team '+t+' Game 1 points"></td><td><input type="number" inputmode="numeric" min="0" step="1" data-g2="'+t+'" value="'+((S.g2||{})[t]==null?'':S.g2[t])+'" aria-label="Team '+t+' Game 2 points"></td><td>'+tt[t]+'</td><td id="gt'+t+'">'+g[t]+'</td></tr>';
+  var ordG=Object.keys(g).map(Number).sort(function(a,b){return g[b]-g[a]});
+  h='<div class="top"><div><div class="kick">All 3 games</div><h1>'+(S.win?'Team '+ordG[0]+' wins the night!':'Overall scores')+'</h1></div></div>'+
+  (S.win?'<div class="podium">'+ordG.map(function(t,i){return '<div><span>'+(i+1)+'. Team '+t+'</span><b>'+g[t]+'</b></div>'}).join('')+'</div>':
+  '<p class="note" style="max-width:640px">Type each team\'s points from the first two games. Hidden Treasure points (with the sing bonus) are filled in for you.</p><div class="tw"><table class="tally"><thead><tr><th>Team</th><th>Game 1: 5 Loaves 2 Fish</th><th>Game 2: Know Your Bible</th><th>Hidden Treasure</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table></div>')+
+  '<div class="bar"><button class="ghost" id="bk">'+(S.win?'Edit scores':'Back to Hidden Treasure results')+'</button>'+(S.win?'':'<button id="win">Reveal the winner</button>')+'</div>'}
  setTimeout(function(){[].forEach.call(document.querySelectorAll('.mine .hole[data-to]'),function(el){el.style.setProperty('--d',el.dataset.to)})},60);
- if(ph!=='lobby'&&ph!=='end')h='<div class="hostbar"><button class="ghost sm" id="reset">'+(armed>Date.now()?'Tap again to start over':'New game')+'</button></div>'+h;
+ if(ph!=='lobby'&&ph!=='end'&&ph!=='final')h='<div class="hostbar"><button class="ghost sm" id="reset">'+(armed>Date.now()?'Tap again to start over':'New game')+'</button></div>'+h;
  app.innerHTML=h}
 var armed=0;
 function newGame(){var n=S.n;S=fresh();S.n=n;armed=0;save();renderHost();push()}
@@ -267,17 +326,20 @@ try{myTeam=+localStorage.getItem('ht-team')||0}catch(e){}
 function renderPhone(){var H=G,h='';
  if(!myTeam){h='<h1>Hidden Treasure</h1><p class="note">Tap your team number. Only one phone per team.</p><div class="teams">'+
   [1,2,3,4,5].slice(0,(H&&H.n)||5).map(function(t){return '<button data-team="'+t+'" style="--tc:'+TC[t-1]+'">Team '+t+'</button>'}).join('')+'</div>'}
- else{var top='<div class="row" style="justify-content:space-between"><b style="color:'+TC[myTeam-1]+';font-size:20px">Team '+myTeam+'</b>'+(!H||H.ph==='lobby'||H.ph==='end'?'<button class="ghost sm" id="sw">Switch team</button>':'')+'</div>';
+ else{var top='<div class="row" style="justify-content:space-between"><b style="color:'+TC[myTeam-1]+';font-size:20px">Team '+myTeam+'</b>'+(!H||H.ph==='lobby'||H.ph==='end'||H.ph==='final'?'<button class="ghost sm" id="sw">Switch team</button>':'')+'</div>';
   var id=H?H.gid+':'+H.r:'';
   if(!H)h=top+'<div class="res"><p>Waiting for the host to start…</p></div>';
   else if(H.ph==='lobby')h=top+'<div class="res">'+icon('k')+'<h1>You\'re in!</h1><p class="note">Get ready to dig. The first prompt is coming.</p></div>';
   else if(H.ph==='answer'){var sent=sentFor===id;
-   h=top+'<p class="kick">Prompt '+(H.r+1)+' of 7'+(H.x2?' · double points':'')+'</p><h1>'+esc(H.q)+'</h1><div class="big" id="pl">'+pLeft()+'</div>'+
+   h=top+'<p class="kick">Prompt '+(H.r+1)+' of '+R.length+(H.x2?' · double points':'')+'</p><h1>'+esc(H.q)+'</h1><div class="big" id="pl">'+pLeft()+'</div>'+
    '<form id="f"><input id="ans" maxlength="60" autocomplete="off" placeholder="Your rarest answer" value="'+esc(draft)+'"><button style="width:100%;margin-top:10px">'+(sent?'Change answer':'Send answer')+'</button></form>'+
    (sent?preview(H):'')}
   else if(H.ph==='locked')h=top+'<div class="res"><h1>Time\'s up!</h1><p>'+(sentFor===id&&sentText?'Your answer: <b>'+esc(sentText)+'</b>':'No answer sent this round.')+'</p><p class="note">Watch the big screen for the reveal.</p></div>';
   else if(H.ph==='reveal'){var x=(H.res||{})[myTeam]||{t:'miss',p:0,a:''},k=T[x.t]?x.t:'miss';
    h=top+'<div class="res">'+icon(k)+'<b class="tname" style="font-size:18px">'+T[k].n+'</b><div class="big">+'+(Number(x.p)||0)+'</div><p>'+esc(x.a||'No answer')+'</p><p class="note">Total depth: '+(Number((H.tot||{})[myTeam])||0)+' m</p></div>'}
+  else if(H.ph==='final'&&!H.win)h=top+'<div class="res">'+icon('r')+'<h1>Adding up all 3 games…</h1><p class="note">Watch the big screen for the overall winner.</p></div>';
+  else if(H.ph==='final'){var gt=H.tot||{},og=Object.keys(gt).sort(function(a,b){return gt[b]-gt[a]}),pg=og.indexOf(String(myTeam))+1;
+   h=top+'<div class="res">'+icon(pg===1?'k':'r')+'<h1>'+(pg===1?'Your team won the night!':'Overall: #'+pg)+'</h1><p>'+(Number(gt[myTeam])||0)+' points across all 3 games</p></div>'}
   else{var tot=H.tot||{},ord=Object.keys(tot).sort(function(a,b){return tot[b]-tot[a]}),pos=ord.indexOf(String(myTeam))+1;
    h=top+'<div class="res">'+icon(pos===1?'k':'r')+'<h1>'+(pos===1?'You found the most treasure!':'You finished #'+pos)+'</h1><p>'+(Number(tot[myTeam])||0)+' m deep</p></div>'}}
  var f=document.activeElement&&document.activeElement.id==='ans';
@@ -287,12 +349,12 @@ function renderPhone(){var H=G,h='';
 function preview(H){var m=match(H.r,sentText),k=m?m.tier:'miss',pp=T[k].p*(H.x2?2:1),base=Number((H.tot||{})[myTeam])||0,mx=Math.max(200,base+pp);
  var msg=k==='k'?'You found a Pearl of Great Price! Keep it!':k==='miss'?'Not on the treasure list. Try another answer!':'Want to dig deeper? Send a rarer answer before time runs out.';
  return '<div class="res">'+icon(k)+'<b class="tname" style="font-size:18px">'+T[k].n+'</b><div class="big">+'+pp+'</div><p>Sent: <b>'+esc(sentText)+'</b></p>'+
- '<div class="hole mini" style="--tc:'+TC[myTeam-1]+';--d:'+(10+base/mx*82)+'%" data-to="'+(10+(base+pp)/mx*82)+'%"><div class="dug"></div><div class="lamp"></div></div>'+
+ '<div style="width:100%;--tc:'+TC[myTeam-1]+'">'+digSite(dp(base/mx),dp((base+pp)/mx)).replace('class="hole"','class="hole mini"')+'</div>'+
  '<p class="note">Depth: '+base+' m → '+(base+pp)+' m. '+msg+'</p></div>'}
 function pLeft(){return G&&G.endsAt?Math.max(0,Math.ceil((G.endsAt-now())/1000)):30}
 function poll(){api('getState').then(function(o){off=o.now-Date.now();G=o.state;
  if(G&&myTeam&&G.gid+myTeam!==joinedAs){joinedAs=G.gid+myTeam;api('join',myTeam,G.gid)}
- var key=JSON.stringify([G&&G.gid,G&&G.ph,G&&G.r,G&&G.n,G&&G.res,G&&G.tot,myTeam]);
+ var key=JSON.stringify([G&&G.gid,G&&G.ph,G&&G.r,G&&G.n,G&&G.res,G&&G.tot,G&&G.win,myTeam]);
  if(key!==lastKey){if(!G||G.ph!=='answer')draft='';lastKey=key;renderPhone()}}).catch(function(){})}
 
 /* ================= events ================= */
@@ -302,12 +364,18 @@ app.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)
   else if(b.id==='go')startRound();else if(b.id==='end')lock();else if(b.id==='rev')reveal();else if(b.id==='nx')next();
   else if(b.id==='lst'){S.list=!S.list;save();renderHost()}
   else if(b.id==='again')newGame();
+  else if(b.id==='fin'){S.ph='final';S.win=false;save();renderHost();push()}
+  else if(b.id==='bk'){if(S.win)S.win=false;else S.ph='end';save();renderHost();push()}
+  else if(b.id==='win'){S.win=true;save();renderHost();push();var g=grand(),w=Object.keys(g).sort(function(a,b){return g[b]-g[a]})[0];
+   var f=document.createElement('div');f.className='flash';f.innerHTML=icon('k')+'<h2>Team '+w+' wins!</h2>';document.body.appendChild(f);setTimeout(function(){f.remove()},2900)}
   else if(b.id==='reset'){if(armed>Date.now())newGame();else{armed=Date.now()+3000;renderHost();setTimeout(function(){if(armed&&armed<=Date.now()){armed=0;renderHost()}},3100)}}}
  else{
   if(b.dataset.team){myTeam=+b.dataset.team;joinedAs='';try{localStorage.setItem('ht-team',myTeam)}catch(x){}renderPhone();poll()}
   if(b.id==='sw'){myTeam=0;joinedAs='';try{localStorage.removeItem('ht-team')}catch(x){}renderPhone()}}});
 app.addEventListener('change',function(e){if(VIEW!=='host')return;var el=e.target,t,o;
  if(el.dataset.t){t=el.dataset.t;o=S.ans[S.r][t]||{};o.a=el.value.slice(0,60);S.ans[S.r][t]=o;save();renderHost();push()}
+ if(el.dataset.b){S.bonus=S.bonus||{};S.bonus[el.dataset.b]=+el.value||0;save();renderHost();push();return}
+ if(el.dataset.g1||el.dataset.g2){var gk=el.dataset.g1?'g1':'g2';t=el.dataset.g1||el.dataset.g2;S[gk]=S[gk]||{};S[gk][t]=el.value===''?null:Math.max(0,Math.round(+el.value)||0);save();var gg=grand(),c=document.getElementById('gt'+t);if(c)c.textContent=gg[t];push();return}
  if(el.dataset.o){t=el.dataset.o;o=S.ans[S.r][t]||{a:''};o.o=el.value||undefined;S.ans[S.r][t]=o;save();renderHost();push()}});
 app.addEventListener('input',function(e){if(e.target.id==='ans')draft=e.target.value});
 app.addEventListener('submit',function(e){e.preventDefault();if(VIEW==='host'||!G||G.ph!=='answer')return;
